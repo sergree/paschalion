@@ -1,8 +1,10 @@
 # Paschalion
 
 [![CI](https://github.com/sergree/paschalion/actions/workflows/ci.yml/badge.svg)](https://github.com/sergree/paschalion/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/paschalion?label=PyPI)](https://pypi.org/project/paschalion/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-18514a)](https://github.com/sergree/paschalion/blob/main/pyproject.toml)
 [![MIT](https://img.shields.io/badge/License-MIT-993b26)](https://github.com/sergree/paschalion/blob/main/LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25426026.svg)](https://doi.org/10.5281/zenodo.25426026)
 
 [Find the date of Orthodox Easter](https://sergree.github.io/paschalion/en/) | [По-русски](https://github.com/sergree/paschalion/blob/main/README.md)
 
