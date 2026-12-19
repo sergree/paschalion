@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="revision" content="{{revision}}">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="author" content="{{author}}">
+  <meta name="application-name" content="{{name}}">
+  <meta name="apple-mobile-web-app-title" content="{{name}}">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="ru" href="{{site}}">
+  <link rel="alternate" hreflang="en" href="{{site}}en/">
+  <link rel="alternate" hreflang="x-default" href="{{site}}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcf8ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#112927" media="(prefers-color-scheme: dark)">
+  <script>
+    try {
+      const mode = localStorage.getItem("paschalion.theme");
+      if (mode === "dark" || mode === "light") document.documentElement.dataset.theme = mode;
+    } catch {}
+    if (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+  <link rel="icon" type="image/png" sizes="16x16" href="{{base}}assets/icon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{base}}assets/icon-32.png">
+  <link rel="icon" type="image/svg+xml" href="{{base}}assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{base}}assets/icon-180.png">
+  <link rel="manifest" href="{{base}}manifest-{{lang}}.webmanifest">
+  <link rel="preload" href="{{base}}assets/fonts/cormorantgaramond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{base}}assets/fonts/golostext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{base}}style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{name}}">
+  <meta property="og:locale" content="{{locale}}">
+  <meta property="og:locale:alternate" content="{{alternate}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="{{site}}assets/card-{{lang}}.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{title}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sergree_">
+  <meta name="twitter:creator" content="@sergree_">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{description}}">
+  <meta name="twitter:image" content="{{site}}assets/card-{{lang}}.jpg">
+  <meta name="twitter:image:alt" content="{{title}}">
+  <script type="application/ld+json">{{structured}}</script>
+  <script type="application/json" id="strings">{{strings}}</script>
+  <script type="application/json" id="cycle">{{cycle}}</script>
+  <noscript><style>#select-year, .styles, #theme, #copy { display: none; }</style></noscript>
+  <script defer src="{{base}}calendar.js"></script>
+  <script defer src="{{base}}app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#calendar">{{skip}}</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="{{base}}assets/mark.svg" width="46" height="46" alt="">{{name}}</a>
+      <nav aria-label="{{nav}}">
+        <a href="#calendar">{{calendarTitle}}</a>
+        <a href="#typikon">{{typikon}}</a>
+        <a href="#about">{{about}}</a>
+      </nav>
+      <div class="tools">
+        <a id="language" href="{{other}}" lang="{{otherlang}}" hreflang="{{otherlang}}" aria-label="{{langName}}">{{code}}</a>
+        <button id="theme" type="button" aria-label="{{dark}}" title="{{dark}}">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="heading">
+      <img class="spring" src="{{base}}assets/spring.webp"
+           srcset="{{base}}assets/spring-800.webp 800w, {{base}}assets/spring-1200.webp 1200w, {{base}}assets/spring.webp 1774w"
+           sizes="(max-width: 720px) max(340px, 100vw), (max-width: 900px) 69vw, (max-width: 1120px) 72vw, min(78vw, 1180px)"
+           fetchpriority="high" alt="">
+      <div class="wrap">
+        <h1 id="heading"><span>{{heading}}<span id="heading-style" hidden></span></span></h1>
+        <div id="answer" tabindex="-1" aria-live="polite" aria-atomic="true">
+          <div class="date">
+            <span id="date">{{initialdate}}</span>
+            <span id="date-year">{{initialyear}}{{yearSuffix}}</span>
+          </div>
+          <div class="subtitle" id="subtitle">{{initialold}}</div>
+        </div>
+        <form id="select-year">
+          <div class="stepper">
+            <button type="button" id="previous" title="{{prev}}" aria-label="{{prev}}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <input id="year" name="year" aria-label="{{year}}" inputmode="numeric" maxlength="100" autocomplete="off" spellcheck="false"
+                   value="{{initialyear}}" aria-describedby="error">
+            <button type="button" id="next" title="{{next}}" aria-label="{{next}}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="year-actions">
+            <button type="button" id="upcoming" disabled>{{upcoming}}</button>
+            <button type="button" id="share" aria-label="{{share}}" title="{{share}}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4M7.5 11 5 13.5A4 4 0 0 0 10.5 19l2.5-2.5m-2-9L13.5 5a4 4 0 0 1 5.5 5.5L16.5 13"/></svg>
+            </button>
+          </div>
+        </form>
+        <p id="error" role="status"></p>
+        <p id="drift" hidden></p>
+        <noscript>{{nojs}}</noscript>
+      </div>
+    </section>
+    <div class="wrap content">
+      <div class="columns" id="calendar">
+        <section>
+          <div class="section-title">
+            <h2>{{calendarTitle}} <span id="calendar-year">{{initialyear}}{{yearSuffix}}</span></h2>
+            <div class="styles" role="group" aria-label="{{calendarChoice}}">
+              <button type="button" aria-pressed="true" id="new-style">{{newStyle}}</button>
+              <button type="button" aria-pressed="false" id="old-style">{{oldStyle}}</button>
+            </div>
+          </div>
+          <ol id="days" class="rows">{{initialdays}}</ol>
+          <p class="comparison" id="comparison" hidden></p>
+        </section>
+        <aside>
+          <h2 class="side-title">{{years}} <span id="year-style">{{newStyle}}</span></h2>
+          <div class="year-list" id="years">{{initialyears}}</div>
+        </aside>
+      </div>
+      <section id="typikon">
+        <div class="eyebrow">{{typikon}}</div>
+        <h2>{{typikonTitle}} <span id="typikon-year">{{initialyear}}{{typikonSuffix}}</span></h2>
+        <p id="source-note">{{initialsource}}</p>
+        <dl class="values" id="values">{{initialvalues}}</dl>
+        <details>
+          <summary>{{glossary}}</summary>
+          <dl class="definitions">{{definitions}}</dl>
+        </details>
+        <a class="external" href="https://github.com/sergree/paschalion/blob/main/tests/data/SOURCES.md">{{table}} ↗</a>
+      </section>
+      <section class="columns" id="about">
+        <div>
+          <div class="eyebrow">{{about}}</div>
+          <h2>{{project}}</h2>
+          <p>{{p1}}</p>
+          <p>{{p2}}</p>
+          <p>{{p3}}</p>
+        </div>
+        <div class="package">
+          <h3>{{python}}</h3>
+          <div class="cmd">
+            <code>pip install paschalion</code>
+            <button type="button" id="copy" aria-label="{{copy}}" title="{{copy}}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
+            </button>
+          </div>
+          <pre><code id="example">from paschalion import easter
+
+print(easter({{initialyear}}).gregorian)
+# {{initialiso}}</code></pre>
+          <a class="external" href="https://github.com/sergree/paschalion{{readme}}">{{repo}} ↗</a>
+        </div>
+      </section>
+      <footer>
+        <a class="brand" href="#"><img src="{{base}}assets/mark.svg" width="32" height="32" alt="">{{name}}</a>
+        <a href="https://github.com/sergree">{{author}}</a>
+        <a href="https://github.com/sergree/paschalion">GitHub ↗</a>
+      </footer>
+    </div>
+  </main>
+  <div id="toast" role="status"></div>
+</body>
+</html>

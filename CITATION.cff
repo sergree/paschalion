@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Paschalion in your research, please cite the software as follows."
+title: Paschalion
+type: software
+authors:
+  - given-names: Sergey
+    family-names: Grishakov
+    orcid: "https://orcid.org/0009-0009-6656-7636"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/sergree/paschalion"
+url: "https://sergree.github.io/paschalion/"
+abstract: >-
+  Paschalion calculates Orthodox Pascha and the moveable feasts using the
+  Alexandrian computus. It returns Julian and Gregorian dates and the values
+  of the paschal tables in the Typikon.
+keywords:
+  - Orthodox Easter
+  - computus
+  - Julian calendar
+  - Typikon
+  - Python

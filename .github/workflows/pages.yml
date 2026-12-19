@@ -1,0 +1,69 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.15"
+      - run: uv run --locked python -m pytest
+      - run: uv run --locked python tools/build_demo.py --check
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    name: Verify the deployed calendar
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check both languages, JavaScript, styles and social cards
+        env:
+          SITE: https://sergree.github.io/paschalion/
+        run: |
+          for route in "" "en/"; do
+            for attempt in {1..12}; do
+              if curl -fsSL --max-time 15 "$SITE$route?rev=$GITHUB_SHA" -o page.html &&
+                 grep -Fq "name=\"revision\" content=\"$GITHUB_SHA\"" page.html; then
+                break
+              fi
+              if [ "$attempt" -eq 12 ]; then echo "::error::Stale or missing page $route"; exit 1; fi
+              sleep 10
+            done
+            lang=ru
+            if [ "$route" = "en/" ]; then lang=en; fi
+            grep -Fq "<html lang=\"$lang\">" page.html
+            grep -Fq "assets/card-$lang.jpg" page.html
+          done
+          for file in app.js calendar.js style.css assets/spring{,-800,-1200}.webp assets/card-ru.jpg assets/card-en.jpg assets/favicon.svg; do
+            curl -fsSL --retry 3 --retry-all-errors --max-time 20 "$SITE$file?rev=$GITHUB_SHA" -o asset
+            test -s asset
+          done
